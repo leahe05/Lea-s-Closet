@@ -927,17 +927,18 @@ const home=()=>{go('title');$('cont').disabled=false;move($('cont'));$('cont').f
 .tin p.by{font-size:14px;margin-top:6px}
 /* phones: the room picture always fills the scene by its height, so the floor starts at the same share of it.
    Furniture stands on the floor by that share instead of a fixed distance; the clock's words sit beside it, clear of the wardrobe and doll */
-.o1{bottom:36%!important}
-.o3{bottom:35%!important}
-.o2{bottom:calc(35% + 62px)!important}
+.o1{bottom:27%!important;width:116px!important;left:2%!important}
+.o3{bottom:27%!important;width:132px!important;right:2%!important}
+.o2{bottom:calc(27% + 62px)!important;width:100px!important;right:calc(2% + 16px)!important}
+.room .me{height:350px!important;width:180px!important;bottom:84px!important}
 .o4{left:50%!important;margin-left:-104px!important;top:78px!important;width:92px!important}
 .o4 span{left:calc(100% + 10px)!important;top:50%!important;transform:translateY(-50%)!important;text-align:left!important;white-space:normal!important;width:118px;font-size:19px!important}
 .o4 small{display:block!important;font-size:13px!important;line-height:1.2;margin-top:2px}
 /* phones: the strip under the tea picture becomes a dialogue panel instead of an empty black box */
-.date{background:linear-gradient(#1b0b0f,#090405)}
+.date{background:url(img/dantel.webp) 50% 0/220px #0b0507}
 .date>svg{height:72%!important}
 .date::before{content:"";position:absolute;left:0;right:0;top:72%;height:2px;z-index:2;background:linear-gradient(90deg,transparent,#9a7b56 15%,#9a7b56 85%,transparent)}
-.date .talk{background:linear-gradient(rgba(18,3,7,.34),rgba(8,1,3,.5)),url(img/dantel.webp) 50% 50%/240px!important;text-shadow:0 1px 3px #000,0 0 8px #000;top:calc(72% + 10px)!important;bottom:18px!important;left:14px!important;right:14px!important;width:auto!important;min-height:0!important;overflow-y:auto}
+.date .talk{top:calc(72% + 16px)!important;bottom:24px!important;left:20px!important;right:20px!important;width:auto!important;min-height:0!important;overflow-y:auto}
 /* phones: dressing screen laid out like a mobile dress-up game. The doll fills the screen,
    categories and clothes in a column on the right, the piece info over the bottom of the picture,
    Ready for tea always visible */
