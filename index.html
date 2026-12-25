@@ -957,6 +957,19 @@ const home=()=>{go('title');$('cont').disabled=false;move($('cont'));$('cont').f
 .play .acts .btn.go#done::before{width:22px!important;height:22px!important}
 .play::before{content:"";position:absolute;z-index:3;left:0;right:112px;bottom:0;height:206px;background:url(img/dantel.webp) 50% 0/220px #0b0507;border-top:2px solid #9a7b56}.play .side .story{position:absolute!important;z-index:4;left:12px;right:124px;bottom:14px;top:auto!important;height:178px!important;max-height:none;margin:0!important;overflow-y:auto;font-size:15px!important;line-height:1.32;opacity:.96}
 .play .side .story h2{font-size:19px!important}
+/* phones: no Undo / Surprise me / Start over */
+.play .tools{display:none!important}
+/* phones: the collection fills the frame exactly and sits above the dressing controls */
+.inv{z-index:6!important;inset:0!important;height:auto!important;max-height:none!important;grid-template:auto 104px minmax(0,1fr) 150px/minmax(0,1fr)!important;padding:20px 16px 16px!important;gap:6px!important}
+.inv header{padding:0 36px 0 40px!important}
+.inv .left{gap:8px!important}
+.inv .left .slot{border-width:18px!important;border-image-width:18px!important;overflow:hidden}
+.inv .left img{height:56px!important;width:auto!important;max-width:100%;transform:none!important;margin:0!important;align-self:center!important}
+.inv .left b{font-size:18px!important;margin:0!important}#allof img{height:46px!important;align-self:start!important}
+#theletter img{grid-area:1/1}
+#theletter b{font-size:11px!important;line-height:1.15!important}
+.inv .info{font-size:15px!important}
+.inv .info h3{font-size:19px!important}
 .play .stage .slot{right:6px!important;bottom:8px!important;width:62px!important;height:66px!important;border-width:14px!important;border-image-width:14px!important}.play .stage .slot img{height:32px!important;margin-top:-8px!important}.play .stage .slot b{font-size:14px!important;margin-bottom:-6px!important}
 .play .hello{left:8px!important;right:auto!important;width:calc(100% - 136px)!important;height:auto!important;max-width:none!important;top:auto!important;bottom:214px!important}
 }
