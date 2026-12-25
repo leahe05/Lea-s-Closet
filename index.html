@@ -781,8 +781,10 @@ const lift=(d,e)=>{const n=kind(d.k,d.i),v=view(),g=d.g=document.createElement('
  const h0=w0*c[1]/c[0],cl=t=>Math.max(.1,Math.min(.9,t));d.fx=cl((d.x-x0)/w0+.5);d.fy=cl((d.y-y0)/h0+.5);im.style.aspectRatio=c[0]+'/'+c[1];im.style.width=w0+'px';g.style.transform=`translate(${-d.fx*100}%,${-d.fy*100}%)`;g.append(im);document.body.append(g);void im.offsetWidth;im.style.width=W+'px';d.W=W;d.H=W*c[1]/c[0];d.w0=w0;
  const a=goes[n][0],o=$('zone').style,L=Math.max(v.r.left,v.x+a[0]*v.z)-v.r.left,T=Math.max(v.r.top,v.y+a[1]*v.z)-v.r.top;o.left=L+'px';o.top=T+'px';o.width=Math.min(v.r.right,v.x+a[2]*v.z)-v.r.left-L+'px';o.height=Math.min(v.r.bottom,v.y+a[3]*v.z)-v.r.top-T+'px';$('stage').classList.add('aim');document.body.classList.add('holding');
  const toy=['plush','sword','guitar'].includes(n);if(d.off){hands.out=toy;put(d.k,d.i)}else{sfx('select',1.2,.7);if(toy)armsOut(true)}};
+// phones: a tap sends the piece flying onto her the same way a drop does, then it settles into place
+const fly=b=>{const q=b.querySelector('svg')?.getBoundingClientRect()||b.getBoundingClientRect(),d={k:tab,i:b.dataset.i,x:q.left+q.width/2,y:q.top+q.height/2};lift(d);const st=d.g.style;st.left=d.x+'px';st.top=d.y+'px';$('stage').classList.remove('aim');document.body.classList.remove('holding');void d.g.offsetWidth;{const v=view(),t=spotOf(d),ease=' .34s cubic-bezier(.3,.7,.4,1)';st.transition='left'+ease+',top'+ease;st.left=v.x+t[0]*v.z+(d.fx-.5)*d.W+'px';st.top=v.y+t[1]*v.z+(d.fy-.5)*d.H+'px';landing=()=>{put(d.k,d.i,true);armsOut(false);stuff(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.g.remove()));setTimeout(()=>d.g.remove(),120)};const f=landing;setTimeout(()=>landing===f&&settle(),345)}};
 $('rack').onclick=e=>{const b=e.target.closest('[data-i]');if(skip){skip=false;return}if(!b)return;
- if(e.detail===0||tab==='bg'||matchMedia('(max-width:659px)').matches){const i=b.dataset.i;stuff({k:tab,i});put(tab,i);refocus($('rack'),`[data-i=${i}]`);return}   // Enter and Space still work for people who can't drag
+ if(e.detail!==0&&tab!=='bg'&&!calm.matches&&matchMedia('(max-width:659px)').matches&&!on(tab,b.dataset.i)){fly(b);return}if(e.detail===0||tab==='bg'||matchMedia('(max-width:659px)').matches){const i=b.dataset.i;stuff({k:tab,i});put(tab,i);refocus($('rack'),`[data-i=${i}]`);return}   // Enter and Space still work for people who can't drag
  b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');speak(on(tab,b.dataset.i)?'To take it off, drag it off me.':'Drag it onto me.')};
 addEventListener('pointerdown',settle,true);
 $('rack').addEventListener('pointerdown',e=>{skip=false;const b=e.target.closest('[data-i]');if(b&&e.isPrimary&&e.button===0)drag={i:b.dataset.i,k:tab,x:e.clientX,y:e.clientY}});
@@ -927,11 +929,11 @@ const home=()=>{go('title');$('cont').disabled=false;move($('cont'));$('cont').f
 .tin p.by{font-size:14px;margin-top:6px}
 /* phones: the room picture always fills the scene by its height, so the floor starts at the same share of it.
    Furniture stands on the floor by that share instead of a fixed distance; the clock's words sit beside it, clear of the wardrobe and doll */
-.o1{bottom:27%!important;width:116px!important;left:2%!important}
-.o3{bottom:27%!important;width:132px!important;right:2%!important}
-.o2{bottom:calc(27% + 62px)!important;width:100px!important;right:calc(2% + 16px)!important}
-.room .me{height:350px!important;width:180px!important;bottom:84px!important}
-.o4{left:50%!important;margin-left:-104px!important;top:78px!important;width:92px!important}
+.o1{bottom:27%!important;width:128px!important;left:1%!important}
+.o3{bottom:27%!important;width:146px!important;right:1%!important}
+.o2{bottom:calc(27% + 68px)!important;width:110px!important;right:calc(1% + 18px)!important}
+.room .me{height:55%!important;width:198px!important;bottom:80px!important}
+.o4{left:50%!important;margin-left:-112px!important;top:calc(8% + 62px)!important;width:104px!important}
 .o4 span{left:calc(100% + 10px)!important;top:50%!important;transform:translateY(-50%)!important;text-align:left!important;white-space:normal!important;width:118px;font-size:19px!important}
 .o4 small{display:block!important;font-size:13px!important;line-height:1.2;margin-top:2px}
 /* phones: the strip under the tea picture becomes a dialogue panel instead of an empty black box */
@@ -943,7 +945,7 @@ const home=()=>{go('title');$('cont').disabled=false;move($('cont'));$('cont').f
    categories and clothes in a column on the right, the piece info over the bottom of the picture,
    Ready for tea always visible */
 .game.open .play{position:relative!important;display:block!important;height:min(700px,calc(100svh - 56px))!important;min-height:610px!important;overflow:hidden}
-.play .stage{position:absolute!important;left:0;top:0;bottom:150px;right:112px;height:auto!important;min-height:0!important;border:0!important}
+.play .stage{position:absolute!important;left:0;top:0;bottom:206px;right:112px;height:auto!important;min-height:0!important;border:0!important}
 .play .side{display:contents!important}
 .play .tabs{position:absolute!important;z-index:5;right:0;top:0;width:112px;margin:0!important;padding:20px 6px 4px 0!important;display:flex!important;flex-direction:column;gap:0;background:linear-gradient(#1b0b0f,#0d0507);border-left:1px solid #5d3a2c;border-bottom:1px solid #5d3a2c}
 .play .tabs button{font-size:16px!important;min-height:34px;padding:0 6px!important;width:100%;text-align:center;justify-content:center}
@@ -953,10 +955,10 @@ const home=()=>{go('title');$('cont').disabled=false;move($('cont'));$('cont').f
 .play .acts{position:absolute!important;z-index:5;right:0;bottom:0;width:112px;height:86px;margin:0!important;padding:4px 16px 18px 4px!important;display:grid!important;place-items:center;background:linear-gradient(#1b0b0f,#090405);border-left:1px solid #5d3a2c;border-top:1px solid #5d3a2c}
 .play .acts .btn.go#done{font-size:16px!important;min-height:0!important;width:100%;line-height:1.05;white-space:normal!important;text-align:center;flex-direction:column;gap:2px;padding:0!important}
 .play .acts .btn.go#done::before{width:22px!important;height:22px!important}
-.play .side .story{position:absolute!important;z-index:4;left:6px;right:118px;bottom:8px;top:auto!important;height:134px!important;max-height:none;margin:0!important;overflow-y:auto;font-size:15px!important;line-height:1.32;opacity:.96}
+.play::before{content:"";position:absolute;z-index:3;left:0;right:112px;bottom:0;height:206px;background:url(img/dantel.webp) 50% 0/220px #0b0507;border-top:2px solid #9a7b56}.play .side .story{position:absolute!important;z-index:4;left:12px;right:124px;bottom:14px;top:auto!important;height:178px!important;max-height:none;margin:0!important;overflow-y:auto;font-size:15px!important;line-height:1.32;opacity:.96}
 .play .side .story h2{font-size:19px!important}
 .play .stage .slot{right:6px!important;bottom:8px!important;width:62px!important;height:66px!important;border-width:14px!important;border-image-width:14px!important}.play .stage .slot img{height:32px!important;margin-top:-8px!important}.play .stage .slot b{font-size:14px!important;margin-bottom:-6px!important}
-.play .hello{left:8px!important;right:auto!important;width:calc(100% - 136px)!important;height:auto!important;max-width:none!important;top:auto!important;bottom:158px!important}
+.play .hello{left:8px!important;right:auto!important;width:calc(100% - 136px)!important;height:auto!important;max-width:none!important;top:auto!important;bottom:214px!important}
 }
 </style>
 </body></html>
