@@ -820,7 +820,9 @@ const game=$('game'),go=v=>{shut();$('inv').hidden=true;game.dataset.s=v;game.cl
 // music: one tune for the game, another once she sits down to tea; nothing plays before a click
 const tune={menu:'audio/menu.mp3',game:'audio/room.mp3',tea:'audio/tea.mp3'},deck={};let quiet=false,cur='',started=false;try{quiet=localStorage.getItem('lea-closet-quiet')==='1'}catch{}
 const label=()=>{$('snd').textContent=quiet?'Sound: off':'Sound: on'};
-const fade=(a,to)=>{clearInterval(a.t);if(to&&a.paused)a.play().catch(()=>{});a.t=setInterval(()=>{const v=a.volume+Math.sign(to-a.volume)*.03;if(Math.abs(to-a.volume)<=.03){a.volume=to;clearInterval(a.t);if(!to)a.pause()}else a.volume=v},60)};
+// iPhone and iPad Safari ignore volume changes, so a fade there never ends and the old tune keeps playing: switch at once instead
+const fixedVol=(()=>{try{const t=new Audio();t.volume=.5;return t.volume!==.5}catch{return true}})();
+const fade=(a,to)=>{clearInterval(a.t);if(fixedVol){if(to){if(a.paused)a.play().catch(()=>{})}else a.pause();return}if(to&&a.paused)a.play().catch(()=>{});let n=0;a.t=setInterval(()=>{const v=a.volume+Math.sign(to-a.volume)*.03;if(Math.abs(to-a.volume)<=.03||++n>40){a.volume=to;clearInterval(a.t);if(!to)a.pause()}else a.volume=v},60)};
 const play=k=>{cur=k;if(!started)return;for(const n in tune){const a=deck[n]??=Object.assign(new Audio(tune[n]),{loop:true,volume:0,onerror:()=>{$('snd').hidden=true},oncanplay:()=>{$('snd').hidden=false}});if(n===k&&a.paused&&n!=='game')a.currentTime=0;fade(a,!quiet&&n===k?.6:0)}label()};
 let ear=null;const voice={},loud={hush:.36,chopper:.3,meow:.55,meowlong:.55,strum:.5,cloth:.6,leather:.6,metal:.36,ring:.34,page:.6,select:.26,confirm:.4,back:.34,item:.42,dark:.5,end:.42};
 {const C=window.AudioContext||window.webkitAudioContext;if(C){ear=new C();for(const k in BLIP){const b=Uint8Array.from(atob(BLIP[k]),c=>c.charCodeAt(0));ear.decodeAudioData(b.buffer,d=>{let m=0;for(const x of d.getChannelData(0))m=Math.max(m,Math.abs(x));voice[k]={d,g:loud[k]/(m||1)}},()=>{})}}}
